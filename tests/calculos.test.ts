@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { calcularSaldo } from "../src/calculos.js";
+import { calcularSaldo, calcularDepositosPorCategoria } from "../src/calculos.js";
 import type { Movimentacao } from "../src/tipos.js";
 
 const movimentacoesE01: Movimentacao[] = [
@@ -34,5 +34,24 @@ describe("calcularSaldo", () => {
             { id: "X2", estudanteId: "E99", data: "2026-11-03", tipo: "retirada", categoria: "lanche", valor: 0.1 },
         ];
         expect(calcularSaldo(movimentacoes)).toBe(0.2);
+    });
+});
+
+describe("calcularDepositosPorCategoria", () => {
+    it("soma os depósitos de cada categoria", () => {
+        expect(calcularDepositosPorCategoria(movimentacoesE01)).toEqual({
+            mesada: 50,
+            trabalho: 25,
+            presente: 50,
+        });
+    });
+
+    it("ignora as retiradas", () => {
+        const resultado = calcularDepositosPorCategoria(movimentacoesE01);
+        expect(resultado).not.toHaveProperty("lanche");
+    });
+
+    it("devolve objeto vazio para estudante sem movimentações", () => {
+        expect(calcularDepositosPorCategoria([])).toEqual({});
     });
 });
