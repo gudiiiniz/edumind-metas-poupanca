@@ -1,16 +1,16 @@
 {
-  "name": "solucao",
+  "name": "edumind-metas-poupanca",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Desafio EduMind$: modulo para analisar metas de poupanca",
+  "type": "module",
   "scripts": {
     "start": "tsx src/index.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
