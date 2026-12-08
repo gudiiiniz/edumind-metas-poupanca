@@ -1,15 +1,17 @@
 import type { Movimentacao } from "./tipos.js";
+import { paraCentavos, paraReais } from "./dinheiro.js";
 
-export function calcularSaldo (movimentacoes: Movimentacao[]): number {
-    let saldo = 0;
+export function calcularSaldo(movimentacoes: Movimentacao[]): number {
+    let saldoCentavos = 0;
 
-    for (const mov of movimentacoes){
+    for (const mov of movimentacoes) {
+        const valorCentavos = paraCentavos(mov.valor);
         if (mov.tipo === "deposito") {
-            saldo = saldo + mov.valor;
+            saldoCentavos = saldoCentavos + valorCentavos;
         } else {
-            saldo = saldo - mov.valor;
+            saldoCentavos = saldoCentavos - valorCentavos;
         }
     }
-    
-    return saldo;
+
+    return paraReais(saldoCentavos);
 }
