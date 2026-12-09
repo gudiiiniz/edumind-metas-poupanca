@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { calcularSaldo, calcularDepositosPorCategoria } from "../src/calculos.js";
+import { calcularSaldo, calcularDepositosPorCategoria, calcularPercentualMeta } from "../src/calculos.js";
 import type { Movimentacao } from "../src/tipos.js";
 
 const movimentacoesE01: Movimentacao[] = [
@@ -53,5 +53,27 @@ describe("calcularDepositosPorCategoria", () => {
 
     it("devolve objeto vazio para estudante sem movimentações", () => {
         expect(calcularDepositosPorCategoria([])).toEqual({});
+    });
+});
+
+describe("calcularPercentualMeta", () => {
+    it("calcula o percentual da meta", () => {
+        expect(calcularPercentualMeta(115, 200)).toBe(57.5);
+    });
+
+    it("arredonda para 2 casas decimais", () => {
+        expect(calcularPercentualMeta(100, 300)).toBe(33.33);
+    });
+
+    it("saldo negativo vira 0%", () => {
+        expect(calcularPercentualMeta(-17.5, 180)).toBe(0);
+    });
+
+    it("mantém valores acima de 100%", () => {
+        expect(calcularPercentualMeta(150, 100)).toBe(150);
+    });
+
+    it("saldo exatamente na metade dá 50%", () => {
+        expect(calcularPercentualMeta(45, 90)).toBe(50);
     });
 });

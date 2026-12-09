@@ -30,7 +30,17 @@ export function calcularDepositosPorCategoria(movimentacoes: Movimentacao[]): Re
     const totalReais: Record<string, number> = {};
     for (const categoria in totaisCentavos) {
         totalReais[categoria] = paraReais(totaisCentavos[categoria] ?? 0);
-    }   
+    }
 
     return totalReais;
+}
+
+export function calcularPercentualMeta(saldo: number, valorMeta: number): number {
+    const saldoCentavos = paraCentavos(saldo);
+    const metaCentavos = paraCentavos(valorMeta);
+
+    const saldoConsiderado = Math.max(0, saldoCentavos); //porcentagem 0 caso saldo seja negativo, devolve o maior numero entre os dois
+    const percentual = (saldoConsiderado / metaCentavos) * 100;
+
+    return Math.round(percentual * 100) / 100;
 }
