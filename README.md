@@ -5,3 +5,5 @@
 - Percentual da meta: valores acima de 100% são mantidos (mostra que a meta foi ultrapassada)
 - Percentual arredondado para 2 casas decimais
 - Para a primeira conquista, qualquer depósito conta (maior que 0)
+- Datas tratadas como dias do calendário, em UTC: new Date().getDay() daria o dia errado no fuso do Brasil
+- Semana de segunda a domingo, calculada a partir do número de dias desde 01/01/1970
