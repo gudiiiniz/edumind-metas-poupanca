@@ -1,5 +1,6 @@
 import type { Movimentacao } from "./tipos.js";
 import { diaAbsoluto, semanaAbsoluta } from "./datas.js";
+import { paraCentavos } from "./dinheiro.js";
 
 //primeiro passo: fez pelo menos um deposito qualquer
 export function conquistaDeposito(movimentacoes: Movimentacao[]): boolean {
@@ -39,4 +40,13 @@ export function conquistaConstancia(movimentacoes: Movimentacao[]): boolean {
         anterior = semana;
     }
     return false;
+}
+
+//meio caminho: saldo de pelo menos 50% da meta
+//compara o dobro do saldo com a meta, em centavos, para nao depender do percentual arredondado
+export function conquistaMeioCaminho(saldo: number, valorMeta: number): boolean {
+    const saldoCentavos = paraCentavos(saldo);
+    const metaCentavos = paraCentavos(valorMeta);
+
+    return saldoCentavos * 2 >= metaCentavos;
 }

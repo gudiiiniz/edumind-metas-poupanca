@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { conquistaDeposito, conquistaConstancia } from "../src/conquistas.js";
+import { conquistaDeposito, conquistaConstancia, conquistaMeioCaminho } from "../src/conquistas.js";
 import type { Movimentacao } from "../src/tipos.js";
 
 //cria uma movimentacao so com o que importa para o teste
@@ -109,5 +109,31 @@ describe("conquistaConstancia", () => {
 
     it("borda: sem movimentações não conquista", () => {
         expect(conquistaConstancia([])).toBe(false);
+    });
+});
+
+describe("conquistaMeioCaminho", () => {
+    it("conquista com saldo acima de 50% da meta (E01)", () => {
+        expect(conquistaMeioCaminho(115, 200)).toBe(true);
+    });
+
+    it("borda: saldo exatamente em 50% conquista (E05)", () => {
+        expect(conquistaMeioCaminho(60, 120)).toBe(true);
+    });
+
+    it("borda: valores quebrados exatamente em 50% conquistam (E08)", () => {
+        expect(conquistaMeioCaminho(45, 90)).toBe(true);
+    });
+
+    it("borda: 1 centavo abaixo de 50% não conquista, mesmo com o percentual arredondando para 50", () => {
+        expect(conquistaMeioCaminho(149.99, 300)).toBe(false);
+    });
+
+    it("borda: saldo negativo não conquista (E04)", () => {
+        expect(conquistaMeioCaminho(-17.5, 180)).toBe(false);
+    });
+
+    it("não conquista abaixo de 50% (E02)", () => {
+        expect(conquistaMeioCaminho(100, 300)).toBe(false);
     });
 });
