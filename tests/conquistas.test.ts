@@ -1,6 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { conquistaDeposito } from "../src/conquistas.js";
+import { conquistaDeposito, conquistaConstancia } from "../src/conquistas.js";
 import type { Movimentacao } from "../src/tipos.js";
+
+//cria uma movimentacao so com o que importa para o teste
+function mov(tipo: "deposito" | "retirada", data: string, valor = 10): Movimentacao {
+    return { id: "T", estudanteId: "TESTE", data, tipo, categoria: "mesada", valor };
+}
 
 describe("conquistaDeposito (Primeiro passo)", () => {
     it("conquista com pelo menos um depósito", () => {
@@ -35,5 +40,74 @@ describe("conquistaDeposito (Primeiro passo)", () => {
             { id: "X3", estudanteId: "E99", data: "2026-11-02", tipo: "deposito", categoria: "mesada", valor: 0 },
         ];
         expect(conquistaDeposito(movimentacoes)).toBe(false);
+    });
+});
+
+//novembro de 2026: semanas comecam nas segundas 02, 09, 16 e 23
+describe("conquistaConstancia", () => {
+    it("conquista com depósitos em 3 semanas seguidas", () => {
+        expect(conquistaConstancia([
+            mov("deposito", "2026-11-02"),
+            mov("deposito", "2026-11-10"),
+            mov("deposito", "2026-11-17"),
+        ])).toBe(true);
+    });
+
+    it("conquista com mais de 3 semanas seguidas (E01)", () => {
+        expect(conquistaConstancia([
+            mov("deposito", "2026-11-02"),
+            mov("deposito", "2026-11-10"),
+            mov("deposito", "2026-11-17"),
+            mov("deposito", "2026-11-24"),
+        ])).toBe(true);
+    });
+
+    it("borda: semanas não seguidas não contam (E02)", () => {
+        expect(conquistaConstancia([
+            mov("deposito", "2026-11-03"),
+            mov("deposito", "2026-11-18"),
+            mov("deposito", "2026-11-26"),
+        ])).toBe(false);
+    });
+
+    it("borda: vários depósitos na mesma semana contam como uma (E08)", () => {
+        expect(conquistaConstancia([
+            mov("deposito", "2026-11-16"),
+            mov("deposito", "2026-11-18"),
+            mov("deposito", "2026-11-22"),
+        ])).toBe(false);
+    });
+
+    it("borda: domingo e segunda são semanas diferentes (E05)", () => {
+        expect(conquistaConstancia([
+            mov("deposito", "2026-11-08"),
+            mov("deposito", "2026-11-09"),
+        ])).toBe(false);
+        expect(conquistaConstancia([
+            mov("deposito", "2026-11-08"),
+            mov("deposito", "2026-11-09"),
+            mov("deposito", "2026-11-16"),
+        ])).toBe(true);
+    });
+
+    it("borda: fora de ordem e na virada do mês (E06)", () => {
+        expect(conquistaConstancia([
+            mov("deposito", "2026-11-11"),
+            mov("deposito", "2026-10-27"),
+            mov("deposito", "2026-11-19"),
+            mov("deposito", "2026-11-03"),
+        ])).toBe(true);
+    });
+
+    it("borda: retirada não preenche a semana que falta", () => {
+        expect(conquistaConstancia([
+            mov("deposito", "2026-11-02"),
+            mov("retirada", "2026-11-10"),
+            mov("deposito", "2026-11-17"),
+        ])).toBe(false);
+    });
+
+    it("borda: sem movimentações não conquista", () => {
+        expect(conquistaConstancia([])).toBe(false);
     });
 });
