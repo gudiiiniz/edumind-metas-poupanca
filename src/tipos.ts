@@ -21,3 +21,16 @@ export interface DadosEntrada {
     metas: Meta[];
     movimentacoes: Movimentacao[];
 }
+
+//tipos da saida
+export type Conquista = "primeiro_passo" | "constancia" | "meio_caminho";
+
+export interface ResultadoEstudante {
+    estudanteId: string;
+    meta: string | null; //descricao da meta; null se o estudante nao tem meta
+    valorMeta: number | null; //reais
+    saldoPoupado: number; //reais
+    depositosPorCategoria: Record<string, number>;
+    percentualMeta: number | null;
+    conquistas: Conquista[];
+}
